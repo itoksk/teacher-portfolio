@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>佐藤 晴美先生のポートフォリオ</title>
+    <meta name="description" content="佐藤 晴美先生の自己紹介ポートフォリオサイトです。担当教科や趣味、教育への想いを紹介しています。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #0ea5e9;
+            --secondary-color: #38bdf8;
+            --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', 'Noto Sans JP', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            background: linear-gradient(to right, #0284c7, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .profile-section {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .profile-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .container {
+                padding: 30px;
+            }
+        }
+
+        .profile-image-container {
+            width: 100%;
+            aspect-ratio: 1/1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 4px solid white;
+        }
+
+        .profile-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .profile-image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .info-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+
+        .bio {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--text-sub);
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .stat-badge {
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-top: 20px;
+        }
+
+        /* Interactive pulse for the name */
+        .name-wrapper {
+            display: inline-block;
+            position: relative;
+        }
+
+        .name-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .name-wrapper:hover::after {
+            transform: scaleX(1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1><span class="name-wrapper">佐藤 晴美</span>先生のポートフォリオ</h1>
+            <p style="color: var(--text-sub);">Exploring the future of education together.</p>
+        </header>
+
+        <main class="profile-section">
+            <div class="profile-image-container">
+                <!-- 先生のポートレート画像をここに使用 -->
+                <img id="profile-img" src="teacher_profile.png" alt="佐藤 晴美先生の肖像">
+            </div>
+
+            <div class="info-content">
+                <div class="info-item">
+                    <span class="info-label">氏名 / Name</span>
+                    <span class="info-value">佐藤 晴美 (Sato Harumi)</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">担当教科 / Subject</span>
+                    <div class="stats">
+                        <span class="stat-badge">英語 (English)</span>
+                        <span class="stat-badge">情報 (ICT)</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">趣味 / Hobbies</span>
+                    <span class="info-value">写真撮影、ボルダリング、カフェ巡り</span>
+                </div>
+
+                <div class="bio">
+                    <p>
+                        「学びをワクワクするものに変える」をモットーに、日々生徒たちと向き合っています。
+                        最新のテクノロジーを活用した授業スタイルを探究しており、
+                        英語を通じたグローバルなコミュニケーション能力の育成に力を入れています。
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Harumi Sato Portfolio. Built with passion.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Update the image source dynamically to the generated one if it's renamed or similar
+        // For now, it assumes teacher_profile.png exists in the same dir.
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.container');
+            const scrolled = window.scrollY;
+            container.style.transform = `translateY(${scrolled * 0.1}px)`;
+        });
+    </script>
+</body>
+</html>
